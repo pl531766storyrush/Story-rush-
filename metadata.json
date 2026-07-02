@@ -1,0 +1,6 @@
+{
+  "name": "Story Rush",
+  "description": "Story Rush is a premium short drama app with immersive vertical feeds, categories, continue watching, favorites, search, user profiles, and a full admin dashboard, powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

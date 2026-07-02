@@ -1,0 +1,171 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a Story Rush user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "isPremium": { "type": "boolean" },
+        "premiumExpiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Drama": {
+      "title": "Drama",
+      "description": "Represents an individual short drama episode",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["Romance", "Action", "Horror", "Comedy", "Thriller"] },
+        "thumbnailUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "creator": { "type": "string" },
+        "duration": { "type": "integer" },
+        "episodeNumber": { "type": "integer" },
+        "seriesName": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "videoUrl"]
+    },
+    "Like": {
+      "title": "Like",
+      "description": "Tracks which user liked which drama",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dramaId"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Represents a comment left by a user on a drama",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "dramaId", "userId", "text"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Tracks which user favorited which drama",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dramaId"]
+    },
+    "History": {
+      "title": "History",
+      "description": "Tracks user watch progress (Continue Watching)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "progress": { "type": "number" },
+        "duration": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dramaId", "progress"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Tracks followed creators or producers",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followedId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followedId"]
+    },
+    "CategoryDynamic": {
+      "title": "CategoryDynamic",
+      "description": "Represents a dynamic genre category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "desc": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "icon"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "Represents a short drama series",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "creator": { "type": "string" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/dramas/{dramaId}": {
+      "schema": "Drama",
+      "description": "Drama episodes"
+    },
+    "/likes/{likeId}": {
+      "schema": "Like",
+      "description": "Likes on dramas"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "User comments on dramas"
+    },
+    "/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User favorites"
+    },
+    "/history/{historyId}": {
+      "schema": "History",
+      "description": "User watch progress and history"
+    },
+    "/follows/{followId}": {
+      "schema": "Follow",
+      "description": "Follow relations between users/creators"
+    },
+    "/categories/{categoryId}": {
+      "schema": "CategoryDynamic",
+      "description": "Dynamic categories managed by admin"
+    },
+    "/series/{seriesId}": {
+      "schema": "Series",
+      "description": "Drama series managed by admin"
+    }
+  }
+}
